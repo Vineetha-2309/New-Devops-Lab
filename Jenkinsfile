@@ -62,6 +62,7 @@ pipeline {
                 cd terraform-ec2
                 terraform init
                 terraform plan
+                terraform apply
                 '''
                 
                 }
