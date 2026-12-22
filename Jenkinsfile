@@ -55,20 +55,14 @@ pipeline {
             }
         }
         
-        stage('Terraform Init') {
+        stage('plan') {
             steps {
-                dir('terraform') {
-                    sh 'terraform init -input=false'
+                sh '''
+                terraform init
+                terraform plan
+                '''
                 }
             }
         }
         
-        stage('Terraform Plan') {
-            steps {
-                dir('terraform') {
-                    sh 'terraform plan -input=false'
-                }
-            }
-        }
-    }
-}
+        
